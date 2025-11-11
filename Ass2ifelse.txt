@@ -1,0 +1,313 @@
+Ass2structure
+
+
+
+/*1. Write a program, which accepts annual basic salary of an employee and calculates and 
+displays the Income tax as per the following rules. *** 
+Basic:  < 1,50,000   Tax = 0 
+a. 1,50,000 to 3,00,000 Tax = 20% 
+b. > 3,00,000   Tax = 30% */
+
+
+#include<stdio.h>
+
+int main(){
+
+    float Basic_Salary;
+
+    float tax;
+
+    printf("Enter your annual basic salary :- ");
+    scanf("%f",&Basic_Salary);
+
+
+    if(Basic_Salary<=1000){
+        printf("Invalid salary entered.\n");
+    }else if(1000<Basic_Salary && Basic_Salary<150000){
+        tax = 0;
+        printf("Tax = %f",tax);
+    }else if(150000<=Basic_Salary && Basic_Salary<300000){
+        tax = Basic_Salary*0.20;
+        printf("Tax = %f",tax);
+    }else if(Basic_Salary>=300000){
+        tax = Basic_Salary*0.30;
+        printf("Tax = %f",tax);
+    }
+}
+
+
+
+
+
+
+
+
+
+/*Write a program, which accepts a character from the user and checks if it is an alphabet, digit 
+or punctuation symbol. If it is an alphabet, check if it is uppercase or lowercase and then 
+change the case.*/
+
+
+#include<stdio.h>
+#include<ctype.h>
+
+
+int main(){
+
+    char ch;
+
+    printf("Enter character to check :- ");
+    scanf(" %c",&ch);
+
+
+    if(isalpha(ch)){
+        printf("It is an Alphabet. \n");
+        if(isupper(ch)){
+            char x = tolower(ch);
+            printf("converted to lowercase = %c\n",x);
+        }else{
+            char x = toupper(ch);
+            printf("converted to uppercase = %c\n",x); 
+        }
+    }else if(isdigit(ch)){
+        printf("It is a digit. \n");
+    }else{
+        printf("It is a puntuation");
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*Write a program to check whether given character is a digit or a character in lowercase or 
+uppercase alphabet. (Hint ASCII value of digit is between 48 to 58 and Lowercase characters 
+have ASCII values in the range of 97 to122, uppercase is between 65 and 90)*/
+
+
+#include<stdio.h>
+
+int main(){
+
+    char x;
+    printf("Enter Char to check :- ");
+    scanf("%c",&x);
+
+    int d = x;
+    
+    if(d>=48 && d<=58){
+        printf("It is a digit \n");
+    }else if(d>=65 && d<=90){
+        printf("It is an uppercase letter.\n");
+    }else if(d>=97 && d<=122){
+        printf("It is a lowercase letter.\n");
+    }else{
+        printf("not a digit or alphabet.\n");
+    }
+
+}
+
+
+
+
+
+
+
+
+/*Write a program to calculate the roots of a quadratic equation. Consider all possible cases. */
+
+#include<stdio.h>
+#include<math.h>
+int main(){
+
+    int a;
+    int b;
+    int c;
+
+    printf("Enter coefficient of X^2 :-");
+    scanf("%d",&a);
+
+    printf("Enter coefficient of X :-");
+    scanf("%d",&b);
+
+    printf("Enter constant :-");
+    scanf("%d",&c);
+
+    float d = b*b - 4*a*c;
+    double r1,r2;
+
+
+    if(d>0){
+    r1 = (-b + sqrt(d))/(2*a);
+    r2 = (-b - sqrt(d))/(2*a);
+
+    printf("Root1 = %f\n",r1);
+    printf("Root2 = %f\n",r2);
+
+    }else if(d==0){
+        r1 = -b/(2*a);
+     printf("Root1 = %f\n",r1);
+
+    }
+    else{
+        printf("No real roots exist.\n");
+    }
+
+
+
+
+}
+
+
+
+
+
+
+
+
+/*Write a program to accept marks for three subjects. Calculate the average and also display 
+the class obtained. (Distinction – above _____Class I – above __%, class II – ___% to ___%, 
+pass class – ___% to ___% and fail otherwise)*/
+
+#include<stdio.h>
+
+int main(){
+
+    float sub1,sub2,sub3,per=0;
+
+    printf("Enter sub1 marks :- ");
+    scanf("%f",&sub1);
+    printf("Enter sub2 marks :- ");
+    scanf("%f",&sub2);
+    printf("Enter sub3 marks :- ");
+    scanf("%f",&sub3);
+
+    if(sub1<0||sub1>100 || sub2<0||sub2>100 || sub3<0||sub3>100 ){
+        printf("Invalid marks entered, Marks must be between 0 to 100");
+    }else if(sub1<35 || sub2<35 || sub3<35){
+        printf("Fail.\n");
+    }else{
+        per = ((sub1+sub2+sub3)*100)/300;
+
+        printf("Percentage = %f\n",per);
+
+    if(per>85){
+        printf("Distinction.\n");        
+    }else if(per<85 && per>75){
+        printf("Class I.\n");
+    }else if(per<75 && per>55){
+        printf("Class II.\n");
+    }else if(per<55 && per>35 ){
+        printf("Pass.\n");
+    }else{
+        printf("Fail.\n");
+    }
+    }
+    
+   
+    
+
+     
+
+
+}
+
+
+
+
+
+
+
+
+
+Write a program having a menu with the following options and corresponding actions 
+Options                             Actions 
+1. Area of square             Accept length ,Compute area of square and print 
+2. Area of Rectangle          Accept length and breadth, Compute area of rectangle and print 
+3. Area of triangle           Accept base and height , Compute area of triangle and print 
+*/
+
+
+#include<stdio.h>
+
+int main(){
+
+    int c;
+
+    printf("1.Square Area \n");
+    printf("2.Rectangle Area \n");
+    printf("3.Triangle Area \n");
+
+    printf("Enter your choice :- ");
+    scanf("%d",&c);
+
+    float result=0;
+
+    switch (c){
+
+        case 1:
+        float s;
+        printf("Enter length :- ");
+        scanf("%f",&s);
+        result = s*s;
+        printf("Area of Square = %f\n",result);
+        break;
+
+        case 2:
+        float l,b;
+        printf("Enter Length :- ");
+        scanf("%f",&l);
+        printf("Enter Bredth :- ");
+        scanf("%f",&b);
+
+        result = l*b;
+        printf("Area of Rectangle = %f\n",result);
+        break;
+
+
+
+        case 3:
+        float base,h;
+        printf("Enter base :- ");
+        scanf("%f",&base);
+        printf("Enter height :- ");
+        scanf("%f",&h);
+
+        result = 0.5*base*h;
+        printf("Area of Triangle = %f\n",result);
+        break;
+
+
+
+        default:
+        printf("Invalid Choice.\n");
+        
+
+    }
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+

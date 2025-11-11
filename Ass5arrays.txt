@@ -1,0 +1,616 @@
+Ass5 arrays
+
+1. Write a function to sort an array of n integers. Accept n numbers from the user, store them 
+in an array and sort them using this function. Display the sorted array.  
+
+
+#include<stdio.h>
+
+void sort_array(int arr[],int n){
+
+    int temp=0;
+
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            if(arr[i]>arr[j]){
+                temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+}
+
+void display_array(int arr[], int n){
+    printf("Sorted Array = ");
+    for(int i=0;i<n;i++){
+        printf("%d ",arr[i]);
+    }
+}
+
+int main(){
+
+    int n;
+    printf("Enter number of elements :- ");
+    scanf("%d",&n);
+
+    int arr[100];
+
+    printf("Enter elements :-  ");
+    for(int i= 0;i<n;i++){
+
+        scanf("%d",&arr[i]);
+
+    }
+
+    sort_array(arr,n);
+    display_array(arr,n);
+
+
+
+
+
+
+
+
+/*Write a program to accept a decimal number and convert it to binary, octal and hexadecimal. 
+Write separate functions. 
+*/
+
+
+#include<stdio.h>
+
+void decTobin(int x){
+
+    int binary[32];
+    int i=0;
+
+    while(x>0){
+        binary[i] = x%2;
+        i++;
+        x=x/2;
+    }
+
+    printf("Binary = ");
+    for(int j=i-1;j>=0;j--){
+        printf("%d",binary[j]);
+    }
+    printf("\n");
+}
+
+void decTooctal(int n){
+    int octal[32];
+    int i=0;
+    while(n>0){
+        octal[i]=n%8;
+        i++;
+        n=n/8;
+    }
+    printf("Octal = ");                      
+    for(int j=i-1;j>=0;j--){
+        printf("%d",octal[j]);
+    }
+    printf("\n");
+}
+
+void decTOhex(int n){
+    int hex[32];
+    int i=0;
+    int rem;
+    while(n>0){
+        rem = n%16;
+        if(rem<10){
+            hex[i] = rem+'0';
+        }else{
+            hex[i] = rem-10 + 'A';
+        }
+        i++;
+        n = n/16;
+    
+    }
+    printf("Hex = ");
+    for(int j=i-1;j>=0;j--){
+        printf("%c",hex[j]);
+    }
+    printf("\n");
+}
+
+int main(){
+
+    int x;
+    printf("Enter number :-");
+    scanf("%d",&x);
+
+    decTobin(x);
+    decTooctal(x);
+    decTOhex(x);
+
+
+
+
+
+
+/*Write a function for Linear Search, which accepts an array of n elements and a key as 
+parameters and returns the position of key in the array and -1 if the key is not found. Accept 
+n numbers from the user, store them in an array. Accept the key to be searched and search it 
+using this function. Display appropriate messages.  */
+
+
+#include<stdio.h>
+
+
+int linear_search(int arr[],int n,int x){
+    for(int i=0;i<n;i++){
+        if(arr[i]==x){
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main(){
+
+    int n;
+    printf("Enter number of elements :- ");
+    scanf("%d",&n);
+    int arr[100];
+
+    printf("Enter elements :- ");
+
+    for(int i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+
+    int key;
+    printf("Enter element to search :- ");
+    scanf(" %d",&key);
+
+    int index = linear_search(arr,n,key);
+
+    if(index == -1){
+        printf("Element not found.\n");
+    }else{
+        printf("Element found at index :- %d\n",index);
+    }
+
+
+
+}
+
+
+
+
+
+
+/*Write a program which takes 10 integer numbers from user. Copy all the positive numbers 
+to one array, all the negative numbers to another array. Create the array dynamically by 
+counting the number of positive and negative number. */
+
+
+#include<stdio.h>
+
+int main(){
+
+    int n;
+    printf("Enter number of Elements :- ");
+    scanf("%d",&n);
+
+    int arr[100],even_arr[100],odd_arr[100];
+
+    printf("Enter elements :- ");
+
+    for(int i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+        if(arr[i]%2==0){
+        }
+    }
+    int x=0,y=0;
+    
+    for(int i=0;i<n;i++){
+        if(arr[i]%2==0){
+            even_arr[x] = arr[i];
+            x++;
+        }else{
+            odd_arr[y] = arr[i];
+            y++;
+        }
+    }
+    printf("Even Array = ");
+    for(int i=0;i<x;i++){
+        printf("%d ",even_arr[i]);
+    }
+    printf("\n");
+    printf("Odd Array = ");
+    for(int i=0;i<y;i++){
+        printf("%d ",odd_arr[i]);
+    }
+    printf("\n");
+
+}
+
+
+
+
+
+
+/* Write a function to accept a matrix of order MxN and sort all rows in ascending order and 
+all columns in descending order.*/
+
+
+#include<stdio.h>
+
+void accept_matrix(int matx[100][100],int m,int n){
+    printf("Enter elements :- ");
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            scanf("%d",&matx[i][j]);             
+        }
+    }
+
+}
+
+void sort_rows_asc(int matx[100][100],int m, int n){
+    int temp;
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n-1;j++){
+            if(matx[i][j]>matx[i][j+1]){
+            temp = matx[i][j];
+            matx[i][j]=matx[i][j+1];
+            matx[i][j+1] = temp;
+            }
+        }
+
+    }
+}
+
+int main(){
+    int matx[100][100];
+
+    int m,n;
+    printf("Enter number of rows :- ");
+    scanf("%d",&m);
+    printf("Enter number of columns :- ");
+    scanf("%d",&n);
+
+    accept_matrix(matx,m,n);
+    
+
+    
+//Complete the Question
+
+}
+
+
+
+
+
+
+
+
+
+/*Write a program to merge two sorted arrays into a third array such that the third array is 
+also in the sorted order. 
+a1 10 25 90      
+a2 9 16 22 26 10    
+a3 9 10 16 22 25 26 90 100
+*/
+
+#include<stdio.h>
+
+void sort_array(int arr[],int n){
+    int temp;
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            if(arr[i]>arr[j]){
+            temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            }
+
+        }
+    }
+}
+int main(){
+
+    int arr1[3] = {10,25,90};
+    int arr2[5] = {9,16,22,26,10};
+    int temp,x=0;
+    int arr3[8];
+    
+    sort_array(arr1,3);
+    sort_array(arr2,5);
+    
+    for(int i=0;i<3;i++){
+        arr3[x] = arr1[i];
+        x++;
+    }
+    for(int i=0;i<5;i++){
+        arr3[x] = arr2[i];
+        x++;
+    }
+
+    sort_array(arr3,x);
+
+    printf("Array 3 :- ");
+    for(int i=0;i<8;i++){
+        printf("%d ",arr3[i]);
+    }
+    printf("/n");
+
+}
+
+
+
+
+
+
+
+
+
+
+/*Write a program to add and multiply two matrices. Write separate functions to accept, 
+display, add and multiply the matrices. Perform necessary checks before adding and 
+multiplying the matrices. */
+
+#include<stdio.h>
+
+void accept_matrix(int accept_matrix[10][10],int rows,int columns){
+    printf("Enter elements (Rows=%d and Columns=%d) :- ",rows,columns);
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<columns;j++){
+            scanf("%d",&accept_matrix[i][j]);
+        }
+    }    
+}
+
+void display_matrix(int display_matrix[10][10],int rows,int columns){
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<columns;j++){
+            printf("%d ",display_matrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void add_matrix(int matrix001[10][10],int matrix002[10][10],int row1,int column1,int row2,int column2){
+    int add_matrix[10][10];
+
+    if(row1==row2 && column1 == column2){
+        for(int i=0;i<row1;i++){
+            for(int j=0;j<column1;j++){
+                add_matrix[i][j] = matrix001[i][j] + matrix002[i][j];
+            }
+        }
+    }else{
+        printf("Addition not possible.\n");
+        return;
+    }
+    printf("Addition of two matrix :- \n");
+    display_matrix(add_matrix,row1,column1);
+}
+
+void multiply_matrix(int matrix01[10][10],int matrix02[10][10],int row1,int column1,int row2,int column2){
+
+    int result[10][10];
+
+    for(int i=0;i<row1;i++){
+        for(int j=0;j<column2;j++){
+            result[i][j] = 0;
+        }
+    }
+
+    if(column1 != row2){
+        printf("Matrix multiplication not possible.\n");
+        return;
+    }else{
+        for(int i=0;i<row1;i++){
+        for(int j=0;j<column2;j++){
+            for(int k=0;k<column1;k++){
+                result[i][j] = result[i][j]+ (matrix01[i][k] * matrix02[k][j]);
+            }
+        }
+    }
+
+    }   
+    printf("Multiplication of two matrix :- \n");
+    display_matrix(result,row1,column2);
+
+}
+
+int main(){
+
+    int m1,n1,m2,n2;
+
+    printf("Enter number of rows and columns of matrix 1 :- ");
+    scanf("%d %d",&m1,&n1);
+
+    printf("Enter number of rows and columns of matrix 2 :- ");
+    scanf("%d %d",&m2,&n2);
+
+    
+    int matrix1[10][10],matrix2[10][10];
+
+    accept_matrix(matrix1,m1,n1);
+    accept_matrix(matrix2,m2,n2);  
+    
+    add_matrix(matrix1, matrix2, m1, n1, m2, n2);
+    multiply_matrix(matrix1, matrix2, m1, n1, m2, n2);
+
+}
+
+
+
+
+
+
+
+
+
+/*3. Write a menu driven program to perform the following operations on a square matrix. 
+Write separate functions for each option.  
+i) Check if the matrix is symmetric. 
+ii) Display the trace of the matrix (sum of diagonal elements). 
+iii) 
+Check if the matrix is an upper triangular matrix. 
+iv) 
+Check if the matrix is a lower triangular matrix.   
+v) Check if it is an identity matrix. */
+
+
+#include<stdio.h>
+
+int main(){
+
+    int rows,columns,matrix[10][10],ch;   
+    printf("Enter no of rows and columns :- ");
+    scanf("%d %d",&rows,&columns);
+    
+    if(rows!=columns){
+        printf("Not a sqaure matrix.\n");
+        return 0;
+    }
+
+
+    printf("Enter elements :- ");
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<columns;j++){
+            scanf("%d",&matrix[i][j]);
+        }
+    }
+
+    while(1){
+        printf("==========================================================================\n");
+        printf("1. Check if the matrix is symmetric.\n");
+        printf("2. Display the trace of the matrix (sum of diagonal elements).\n"); 
+        printf("3. Check if the matrix is an upper triangular matrix.\n");
+        printf("4. Check if the matrix is a lower triangular matrix.\n");
+        printf("5. Check if it is an identity matrix.\n");
+        printf("0.To Exit.\n");
+        printf("==========================================================================\n");
+
+
+        printf("Enter yout choice :- ");
+        scanf("%d",&ch);
+
+        switch(ch){
+            case 0:break;
+
+            case 1:
+            int flag=1;
+            for(int i=0;i<rows;i++){
+                for(int j=0;j<columns;j++){
+                    if(matrix[i][j]!=matrix[j][i]){
+                        flag=0;
+                        break;
+                    }
+                }
+                if(flag == 0){
+                    break;
+                } 
+            }
+            if(flag){
+                printf("Matrix is Symmetric.\n");
+            }else{
+                printf("Matrix is not Symetric.\n");
+            }
+            break;
+
+            case 2:
+            int sum=0;
+            for(int i=0;i<rows;i++){
+                for(int j=0;j<columns;j++){
+                    if(i==j){
+                        sum = sum + matrix[i][j];
+                    }                    
+                }
+            }
+            printf("Trace of matrix = %d\n",sum);
+            break;
+
+            case 3:
+            flag=1;
+            for(int i=0;i<rows;i++){
+                for(int j=0;j<i;j++){
+                    if(matrix[i][j]!=0){
+                        flag = 0;
+                        break;
+                    }
+                }
+                if(flag == 0){
+                    break;
+                }
+            }
+            if(flag){
+                    printf("The matrix is upper triangular.\n");
+                }else{
+                    printf("The matrix is not upper triangular.\n");
+                }
+            break;
+
+            case 4:
+            flag=1;
+            for(int i=0;i<rows;i++){
+                for(int j=i+1;j<columns;j++){
+                    if(matrix[i][j]!=0){
+                        flag = 0;
+                        break;
+                    }
+                }
+                if(flag == 0){
+                    break;
+                }
+            }
+            if(flag){
+                    printf("The matrix is Lower triangular.\n");
+                }else{
+                    printf("The matrix is not Lower triangular.\n");
+                }
+            break;
+
+            case 5:
+            flag=1;
+            for (int i= 0; i < rows; i++){
+                for (int j = 0; j < columns; j++){
+                    if(i!=j){
+                        if(matrix[i][j]!=0){
+                            flag=0;
+                            break;
+                        }
+                    }else if(i==j){
+                        if(matrix[i][j]!=1){
+                            flag = 0;
+                            break;
+                        }
+                    }
+                }
+                if(flag==0){
+                    break;
+                }
+                
+            }
+            if(flag){
+                printf("Its an Identity Matrix.\n");
+            }else{
+                printf("Its not an Identity Matrix.\n");
+            }
+            
+            break;
+
+            default:
+            printf("Invalid Choice.\n");
+
+        }
+
+        if(ch==0){
+            break;
+        }
+
+
+
+    }
+
+
+
+
+}
+

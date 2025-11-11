@@ -1,0 +1,368 @@
+Ass7strings
+
+/*Write a program to accept the string and select one character from user which is may /may 
+not be in that string, If it is present in the string deletes that character from the given string. 
+Print the number of occurrences of that character and the remaining string. (Use array / 
+pointer and accept string from user). 
+Example:”I m fine, how r u?” 
+char =h; 
+o/p=” I m fine, ow r u?” */
+
+
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+
+    char str[100],newstr[100],ch;
+    int count=0;
+
+
+    printf("Enter the string :- ");
+    fgets(str, sizeof(str), stdin);
+
+    printf("Enter character to check :- ");
+    scanf("%c",&ch);
+    int j=0;
+    for(int i=0;i<strlen(str);i++){
+        if(str[i]==ch){
+            count++;
+        }else{
+            newstr[j] = str[i];
+            j++;   
+        }
+    }
+
+    printf("Count = %d\n",count);
+    printf("New String = %s\n",newstr);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+/*Write a program that accepts a sentence and splits the sentence into words. Sort each word 
+and reconstruct the sentence. 
+input – this is a string  
+Output – hist is a ginrst  */
+
+
+#include<stdio.h>
+#include<string.h>
+
+void sortword(char *word){
+    char temp;
+    int l = strlen(word);
+    for(int i=0;i<l-1;i++){
+        for(int j=i+1;j<l;j++){
+            if(word[i]>word[j]){
+                temp = word[i];
+                word[i] = word[j];
+                word[j] = temp;
+            }
+        }
+    }
+}
+
+int main(){
+    char sentence[100],word[100];
+    
+    printf("Enter the sentence :- ");
+    fgets(sentence,sizeof(sentence),stdin);
+
+    int i=0,j=0;
+
+    while(sentence[i]!= '\0'){
+        if(sentence[i] == ' ' || sentence[i]=='\n'){
+            word[j] = '\0';
+            sortword(word);
+            printf("%s ",word);
+            j=0;
+        }else{
+            word[j] = sentence[i];
+            j++;
+        }
+        i++;
+    }
+    printf("\n");
+}
+
+
+
+
+
+
+
+
+/*Write a c program that will replace a substring of a given string by another string of length 
+less than ( or might be equal to) the length of existing substring. Use pointers for this 
+operation.*/
+
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+
+    char mainstring[100],substring[100],newstring[100];
+    char *position;
+    
+
+    printf("Enter the main string :- ");
+    fgets(mainstring,sizeof(mainstring),stdin);
+    mainstring[strcspn(mainstring,"\n")] = '\0';
+
+
+    printf("Enter string to replace :- ");
+    fgets(substring,sizeof(substring),stdin);
+    substring[strcspn(substring,"\n")]='\0';
+
+    printf("Enter new string :- ");
+    fgets(newstring,sizeof(newstring),stdin);
+    newstring[strcspn(newstring,"\n")]='\0';
+
+
+    position = strstr(mainstring,substring);
+
+    if(!position){
+        printf("Substring not found.\n");
+        return 0;
+    }
+
+    int length;
+    length = strlen(substring);
+
+    char result[100];
+    strncpy(result,mainstring,position-mainstring);
+    result[position-mainstring] = '\0';
+    
+    strcat(result,newstring);
+
+    strcat(result,position+length);
+
+    printf("Updated string = %s\n",result);
+    return 0;
+
+
+}
+
+
+
+
+
+
+
+/* Write a program that accepts names of n cities and write functions for the following: 
+a. Search for a city 
+b. Displays the longest string 
+c. Sorts the names*/
+
+#include<stdio.h>
+#include<string.h>
+
+void searchcity(char cities[100][100],int n,char *key){
+    for(int i=0;i<n;i++){
+        if(strcmp(cities[i],key)==0){
+            printf("City %s found at %d\n",key,i+1);
+            return;
+        }
+    }
+    printf("City not found.\n");
+}
+
+
+void maxstring(char cities[100][100],int n){
+    int max = 0;
+    for(int i=0;i<n;i++){
+        if(strlen(cities[i])>strlen(cities[max])){
+            max = i;
+        }
+    }
+
+    printf("Longest string = %s\n",cities[max]);
+}
+
+
+
+void sortnames(char cities[100][100],int n){
+    char temp[100];
+
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            if(strcmp(cities[i],cities[j])>0){
+                strcpy(temp,cities[i]);
+                strcpy(cities[i],cities[j]);
+                strcpy(cities[j],temp);
+            }
+        }
+    }
+    printf("Sorted cities :- ");
+    for(int i=0;i<n;i++){
+        printf("%s ",cities[i]);
+    }
+    printf("\n");
+}
+
+int main(){
+    int n;
+    char cities[100][100], key[100];
+
+    printf("Enter number of cities :- ");
+    scanf("%d",&n);
+    getchar();
+
+    for(int i=0;i<n;i++){
+        printf("Enter city name :- ");
+        fgets(cities[i],sizeof(cities[i]),stdin);
+        cities[i][strcspn(cities[i],"\n")]='\0';
+    }
+
+    printf("Enter the city to search :-");
+    fgets(key,sizeof(key),stdin);
+    key[strcspn(key,"\n")]='\0';
+
+    searchcity(cities,n,key);
+    maxstring(cities,n);
+    sortnames(cities,n);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*2.  Write a menu driven program which performs the following operations on strings. Write a 
+separate function for each option. Use pointers 
+i. Copy one string to another 
+ii. Concatenate two strings 
+iii.Count number of occurrences of a character in the string. 
+iv. Replace all occurrences of a character by another.*/
+
+
+#include<stdio.h>
+#include<string.h>
+
+void copystring(char *s1,char *s2){
+    while(*s1++=*s2++);
+}
+
+void concatinatestring(char *s1,char *s2){
+    while(*s1){
+        *s1++;
+    }
+    while(*s1++=*s2++);
+}
+
+int charcount(char *s1,char ch){
+    int count=0;
+    while(*s1){
+        if(*s1 == ch){
+            count++;
+        }
+        s1++;
+    }
+    return count;
+}
+
+void replacechar(char *s1,char oldstring,char newstring){
+    while(*s1){
+        if(*s1==oldstring){
+            *s1 = newstring;
+        }
+        s1++;
+    }
+}
+
+int main(){
+
+    char str1[100],str2[100],ch1,ch2;
+    int choice;
+
+    printf("Enter String1 :- ");
+    fgets(str1,sizeof(str1),stdin);
+    str1[strcspn(str1,"\n")]='\0';
+
+    printf("Enter String2 :- ");
+    fgets(str2,sizeof(str2),stdin);
+    str2[strcspn(str2,"\n")]='\0';
+
+    do{
+        printf("1. Copy one string to another\n");
+        printf("2. Concatenate two strings\n");
+        printf("3. Count occurrences of a character\n");
+        printf("4. Replace all occurrences of a character\n");
+        printf("5. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        getchar();
+
+
+        switch(choice){
+            case 1:
+            copystring(str1,str2);
+            printf("copied string :- %s\n",str1);
+            break;
+
+            case 2:
+            concatinatestring(str1,str2);
+            printf("String after concatication :- %s\n",str1);
+            break;
+
+            case 3:
+            printf("Enter character to count :- ");
+            scanf("%c",&ch1);
+            int result =  charcount(str1,ch1);
+            printf("Count = %d\n",result);
+            break;
+
+            case 4:
+            printf("Enter char to replace :-");
+            scanf("%c",&ch1);
+            getchar();
+            printf("Enter new char :- ");
+            scanf("%c",&ch2);
+            getchar();
+            replacechar(str1,ch1,ch2); 
+            printf("New String :- %s\n",str1);
+            break;
+
+            case 5:
+            break;
+            
+            default :
+            printf("Invalid Choice.\n");
+
+        }
+    }while(choice!=5);
+
+    return 0;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

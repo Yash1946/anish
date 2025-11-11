@@ -1,0 +1,366 @@
+Ass1datatypes
+
+Accept dimensions of a cylinder and print the surface area and volume (Hint: surface area = 
+2r2 + 2rh, volume = r2h) 
+
+
+#include<stdio.h>
+// surface area and volume
+#define pi 3.14
+int main(){
+
+    float r,h;
+    double surface_area,volume;
+
+    printf("Enter radius :- ");
+    scanf("%f",&r);
+
+    printf("Enter Height :-");
+    scanf("%f",&h);
+
+    if(r<=0){
+        printf("invalid radius value\n");
+    }else if (h<=0){
+        printf("invalid height value\n");
+    }else{
+
+        surface_area = 2*(pi)*(r)*(r+h);
+
+        volume = pi*(r)*(r)*(h);
+        printf("Surface area = %f\n",surface_area);
+        printf("volume = %f\n",volume);
+       
+    }
+
+    
+
+
+}
+
+
+
+
+
+
+
+
+
+
+Accept the x and y coordinates of two points and compute the distance between the two 
+points.
+
+#include<stdio.h>
+#include<math.h>
+
+int main(){
+
+    float x1,y1,x2,y2;
+
+    printf("Enter coordinates of first point :-\n");
+    printf("x = ");
+    scanf("%f",&x1);
+    printf("y = ");
+    scanf("%f",&y1);
+
+    printf("Enter coordinates of second point:-\n");
+    printf("x = ");
+    scanf("%f",&x2);
+    printf("y = ");
+    scanf("%f",&y2);
+
+
+    double xdist = (x2-x1)*(x2-x1);
+    double ydist = (y2-y1)*(y2-y1);
+
+    double distance  = sqrt(xdist+ydist);
+
+    printf("Distance between two points = %lf\n",distance);
+}
+
+
+
+
+
+
+
+
+Accept two integers from the user and interchange them. Display the interchanged numbers.
+
+
+#include<stdio.h>
+
+int main(){
+
+    int a,b;
+
+    printf("Enter a = ");
+    scanf("%d",&a);
+
+    printf("Enter b = ");
+    scanf("%d",&b);
+
+    printf ("Before swaping :- \n");
+    printf("a = %d ,  b = %d\n",a,b);
+
+
+    a = a+b;
+    b = a - b;
+    a = a - b;
+
+    printf ("After swaping :- \n");
+    printf("a = %d ,  b = %d\n",a,b);
+
+
+}
+
+
+
+
+/*A cashier has currency notes of denomination 1, 5 and 10. Accept the amount to be 
+withdrawn from the user and print the total number of currency notes of each denomination 
+the cashier will have to give.*/
+
+#include<stdio.h>
+
+int main(){
+
+    int money,d10,d5,d1,rem;
+
+    printf("Enter the Amount :- ");
+    scanf("%d",&money);
+
+    d10 = money/10;
+    rem = money%10;
+
+    d5 = rem/5;
+    rem = rem%5;
+
+    d1 = rem;
+
+
+    printf("10 rupee notes = %d\n",d10);
+    printf("5 rupee notes = %d\n",d5);
+    printf("1 rupee notes = %d\n",d1);
+
+
+
+
+}
+
+
+
+
+
+
+
+/*Accept three dimensions length (l), breadth(b) and height(h) of a cuboid and print surface 
+area and volume (Hint : surface area=2(lb+lh+bh ), volume = lbh ) */
+
+#include<stdio.h>
+
+int main(){
+
+    double l,b,h, surface_area,volume;
+
+    printf("Enter lenght = ");
+    scanf("%lf",&l);
+    printf("\nEnter breadth = ");
+    scanf("%lf",&b);
+    printf("\nEnter height = ");
+    scanf("%lf",&h);
+
+
+    if(l<=0||b<=0||h<=0){
+        printf("invalid input.");
+    }else{
+        surface_area = 2*(l*b + b*h + h*l);
+        volume = l*b*h;
+
+        printf("Surface area = %lf\n",surface_area);
+        printf("Volume = %lf\n",volume);
+    }
+
+
+
+
+}
+
+
+
+
+
+
+/*Accept a character from the keyboard and display its previous and next character in order. 
+Ex. If the character entered is ‘d’, display  “The previous character is c”, “The next character 
+is e”.*/
+
+#include<stdio.h>
+#include<ctype.h>
+
+int main(){
+    char ch, pre_ch, next_ch;
+
+    printf("Enter the character to check :- ");
+    scanf("%c",&ch);
+
+    if(isalpha(ch)){
+        pre_ch = ch-1;
+        next_ch = ch+1;
+
+        printf("Previous character = %c\n",pre_ch);
+        printf("Next character = %c\n",next_ch);
+    }else{
+        printf("Invalid input.\n");
+    }
+
+
+}
+
+
+
+
+
+// Accept a character from the user and display its ASCII value. 
+
+#include<stdio.h>
+#include<ctype.h>
+
+int main(){
+
+    char ch;
+
+    printf("Enter the character :-");
+    scanf("%c",&ch);
+
+    if(isalpha(ch)){
+        printf("ASCII value of %c is %d\n",ch,ch);
+    }else{
+        printf("Invalid Input.\n");
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* Consider a room having one door and two windows both of the same size. Accept dimensions 
+of the room, door and window. Print the area to be painted (interior walls) and area to be 
+whitewashed (roof).*/
+
+#include<stdio.h>
+
+int main(){
+
+    float RH,RW,RL;
+    float DL,DW;
+    float WL,WW;
+
+
+    printf("Enter measurements of Room :- \n");
+    printf("\nEnter Room Height :- ");
+    scanf("%f",&RH);
+    printf("\nEnter Room Weidth :- ");
+    scanf("%f",&RW);
+    printf("\nEnter Room Length :- ");
+    scanf("%f",&RL);
+
+    printf("Enter measurements of Door :- \n");
+    printf("\nEnter Door Length :-");
+    scanf("%f",&DL);
+    printf("\nEnter Door Weidth :-");
+    scanf("%f",&DW);
+
+    printf("Enter measurements of Window :- \n");
+    printf("\nEnter Window Length :-");
+    scanf("%f",&WL);
+    printf("\nEnter Window Weidth :-");
+    scanf("%f",&WW);
+
+
+    if(RH<=0||RL<=0||RW<=0||DL<=0||DW<=0||WL<=0||WW<=0){
+
+        printf("One or more Inavlid Entries.\n");
+         
+    }else{
+        double white_wash_area = RL*RW;
+
+         double Room_Area = 2*(RL*RH)+2*(RW*RH);
+
+         double Area_to_be_painted = Room_Area - ((DL*DW)+(2*(WL*WW)));
+
+
+         printf("Area to be white wash = %lf\n",white_wash_area);
+
+         printf("Area to paint = %lf\n",Area_to_be_painted);
+        
+    }
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*The basic salary of an employee is decided at the time of employment, which may be 
+different for different employees. Apart from basic, employee gets 10% of basic as house 
+rent, 30% of basic as dearness allowance. A professional tax of 5% of basic is deducted from 
+salary. Accept the employee id and basic salary for an employee and output the take home 
+salary of the employee. */
+
+
+#include<stdio.h>
+
+int main(){
+
+    int EMP_ID;
+    float Basic_Salary;
+
+    float HR = 0.10;
+    float DA = 0.30;
+
+    float PT = 0.05;
+
+    printf("Enter Employee ID :- ");
+    scanf("%d",&EMP_ID);
+
+    printf("Enter Basic Salary :- ");
+    scanf("%f",&Basic_Salary);
+
+    if(Basic_Salary<=0){
+        printf("Invalid Basic salary.\n");
+    }else{
+        float take_away_salary = Basic_Salary + (Basic_Salary*HR) + (Basic_Salary*DA) - (Basic_Salary*PT);
+
+        printf("+------------------------------------+\n");
+        printf("|       EMP_ID = %d                |\n",EMP_ID);
+        printf("+------------------------------------+\n");
+        printf("|       Final Salary = %f  |\n",take_away_salary);
+        printf("+------------------------------------+\n");
+
+    }
+}
+
+
+
+

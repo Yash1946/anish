@@ -1,0 +1,398 @@
+Ass3whileloop
+
+
+/*Write a program, which accepts a number n and displays each digit in words. Example: 6702 
+Output = Six-Seven-Zero-Two. (Hint: Reverse the number and use a switch statement) */
+
+#include<stdio.h>
+
+int main(){
+
+    int n,rem=0,rev=0;
+
+    printf("Enter number :- ");
+    scanf("%d",&n);
+
+        if(n==0){
+        printf("Zero\n");
+    }else if(n<0){
+        printf("Invalid Input.\n");        
+    }else{
+        while(n>0){
+        rem = n%10;
+        rev = rev*10+rem;
+        n = n/10;
+
+    }
+    n=rev;
+    rev=0;
+    rem=0;
+
+    while(n>0){
+        rem = n%10;
+
+        switch(rem){
+            case 0:printf("Zero");break;
+            case 1:printf("One");break;
+            case 2:printf("Two");break;
+            case 3:printf("Three");break;
+            case 4:printf("Four");break;
+            case 5:printf("Five");break;
+            case 6:printf("Six");break;
+            case 7:printf("Seven");break;
+            case 8:printf("Eight");break;
+            case 9:printf("Nine");break;
+
+        }
+            n = n/10;
+
+        if(n>0){
+            printf("-");
+            
+        }                 
+    }
+
+    }
+
+    
+    printf("\n");
+}
+
+
+
+
+
+
+
+
+
+
+
+/*2. Write a program to accept an integer and check if it is prime or not. */
+
+#include<stdio.h>
+
+int main(){
+    int n;
+    int flag=0;
+
+    printf("Enter number the check :- ");
+    scanf("%d",&n);
+
+    for(int i=2;i<n;i++){
+        if(n%i==0){
+            flag = 1;
+            break;
+        }
+    }
+
+    if(flag){
+        printf("Not a prime number.\n");
+    }else{
+        printf("Prime Number.\n");
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*Write a program to accept an integer, count number of digits and calculate sum of digits in 
+the number. Example: Number = 1234 Output: Digits = 4, Sum = 10 */
+
+
+#include<stdio.h>
+
+int main(){
+
+    int rem=0,sum=0,count=0;
+
+    int n;
+
+    printf("Enter number :- ");
+    scanf("%d",&n);
+
+    while(n>0){
+        rem=n%10;
+        sum=sum+rem;
+        count++;
+        n=n/10;
+    }
+
+    printf("Sum = %d\nDigit_Count = %d \n",sum,count);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*Write a program which accepts a number and checks if the number is a palindrome (Hint 
+number = reverse of number)  
+Example: number = 3472 Output: It is not a palindrome 
+a. number = 262, Output : It is a palindrome */
+
+
+#include<stdio.h>
+
+int main(){
+
+    int n,rem=0,rev=0;
+
+    printf("Enter number :- ");
+    scanf("%d",&n);
+
+    int temp = n;
+
+    while(n>0){
+        rem = n%10;
+        rev = rev*10+rem;
+        n = n/10;
+    }
+
+    if(temp==rev){
+        printf("Pallindrome\n");
+    }else{
+        printf("Not a Palindrome\n");
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Write a program to print Floyd’s pyramid as follows:   
+ 
+      1 
+     2 3 
+    4 5 6 
+   7 8 9 10 */
+
+ 
+#include<stdio.h>
+
+int main(){
+
+    int rows=4;
+    int n=1;
+
+    for(int i=1;i<=rows;i++){
+        for(int s=rows-i;s>0;s--){
+            printf(" ");
+        }
+        for(int j=1;j<=i;j++){
+            printf("%d ",n);
+            n++;
+        }
+        printf("\n");
+    }
+
+}
+
+
+
+
+
+
+
+
+
+/*Write a program to display multiplication tables from ___ to ___ having n multiples each. 
+The output should be displayed in a tabular format. For example, the multiplication tables 
+of 2 to 9 having 10 multiples each are shown below.  
+ 2  1 = 2  3  1 = 3 ………….9  1 = 9 
+ 2  2 = 4  3  2 = 6…………..9  2 = 18  
+        ………….  …………. 
+2  10 = 20  3  10 = 30………..9  10 = 90*/
+
+
+#include<stdio.h>
+
+int main(){
+
+    int s=0,e=0;
+
+    printf("Enter start :- ");
+    scanf("%d",&s);
+    printf("Enter end :- ");
+    scanf("%d",&e);
+
+    for(s;s<=e;s++){
+        for(int i=1;i<=10;i++){
+            printf(" %d X %d = %d\n",s,i,s*i);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+/*1. Accept n numbers from the user and display only the prime numbers*/
+
+#include<stdio.h>
+#include<math.h>
+int main(){
+
+    int flag=0,count=0,n=0;
+
+    printf("Enter number count :-");
+    scanf("%d",&count);
+
+    for(int i=1;i<=count;i++){
+
+        printf("Enter number to check :- ");
+    scanf("%d",&n);
+
+    if(n<=0){
+        printf("Invalid Input.\n");
+    }else if(n==2 || n==3){
+        flag = 1;
+    }else{
+        flag=1;
+        for(int i=2;i<=sqrt(n);i++){
+            if(n%i==0){
+                flag=0;
+                break;
+            }
+        }
+    }
+
+    if(flag){
+        printf("%d\n",n);
+    }
+
+    }
+
+
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+/*Write a program to accept real number x and integer n and calculate the sum of first n terms 
+of the series x
+ 1!/x + 2!/x^2 + 3!/x^3 +....+n!/x^n */
+
+#include<stdio.h>
+#include<math.h>
+int main(){
+
+    int x=0,n=0,fact=1,power=1;
+
+    double sum=0;
+
+    printf("Enter x :- ");
+    scanf("%d",&x);
+
+    printf("Enter n :- ");
+    scanf("%d",&n);
+
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++){
+            fact = fact*j;
+        }
+        sum = sum + (fact/pow(x,i));
+        fact = 1;
+    }
+    printf("%lf\n",sum);
+
+}
+
+
+
+
+
+
+
+
+/*Display all perfect numbers below 500.  [A perfect number is a number, such that the sum 
+of its factors is equal to the number itself].  Example: 6 (1 + 2 + 3), 28 (1+2+4+7+14)*/
+
+
+#include<stdio.h>
+
+int main(){
+
+    int sum=0,n=500;
+
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<i;j++){
+            if(i%j==0){
+                sum = sum+j;
+            }
+        }
+        if(i==sum){
+        printf("%d\n",sum);
+    }
+    sum=0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*Display n lines of the following : (here n=4). 
+A B C D 
+E F G 
+H I 
+J*/
+
+#include<stdio.h>
+
+int main(){
+
+    int n = 4,x=65;
+
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=(n-i+1);j++){
+
+            printf("%c ",x);
+            x++;
+        }
+        printf("\n");
+    }
+
+}

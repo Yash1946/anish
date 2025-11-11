@@ -1,0 +1,273 @@
+Ass6pointers
+
+
+
+/*Write a program that initialize two array of pointers. Then by using pointer interchange the 
+elements of the array. (Don’t use [ ] anywhere in a program)*/
+
+#include<stdio.h>
+
+int main(){
+    int a1[] = {1,2,3,4,5};
+    int a2[] = {6,7,8,9,10};
+
+    int *p1 = a1, *p2=a2;
+    int temp;
+  
+
+    printf("Before :- \n");
+    printf("a1 = ");
+    for(int i=0;i<5;i++){
+        printf("%d ",*(p1+i));
+    }
+    printf("\n");
+
+    printf("a2 = ");
+    for(int i=0;i<5;i++){
+        printf("%d ",*(p2+i));
+    }
+    printf("\n");
+
+    for(int i=0;i<5;i++){
+        temp = *(p1+i);
+        *(p1+i) = *(p2+i);
+        *(p2+i) = temp;
+    }
+
+
+    printf("After :- \n");
+    printf("a1 = ");
+    for(int i=0;i<5;i++){
+        printf("%d ",*(p1+i));
+    }
+    printf("\n");
+
+    printf("a2 = ");
+    for(int i=0;i<5;i++){
+        printf("%d ",*(p2+i));
+    }
+    printf("\n");
+
+    return 0;
+
+
+}
+
+
+
+
+
+
+
+
+/*Write a program to allocate memory dynamically for n integers such that the memory is 
+initialized to 0. Accept the data from the user and find the range of the data elements.  */
+
+
+#include<stdio.h>
+#include<stdlib.h>
+
+int main(){
+
+    int n,max,min,range;
+
+    int *arr;
+
+    printf("Enter number of elements :- ");
+    scanf("%d",&n);
+
+    arr = (int *)calloc(n,sizeof(int));
+
+    if(arr==NULL){
+        printf("memory  not allocated.\n");
+        return 1;
+    }
+    
+    max = min = *arr; 
+    printf("Enter elements :- ");
+    for(int i=0;i<n;i++){
+        scanf("%d",(arr+i));
+    }
+
+    for(int i=0;i<n;i++){
+        if(*(arr+i)<min){
+            min = *(arr+i);
+        }
+
+        if(*(arr+i)>max){
+            max = *(arr+i);
+        }
+    }
+
+    range = max-min;
+    printf("Range = %d\n",range);
+    
+    for(int i=0;i<n;i++){
+        printf("%d ",*(arr+i));
+    }
+    
+    free(arr);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+/*Accept n integers in array A. Pass this array and two counter variables to a function which 
+will set the first counter to the total number of even values in the array and the other to the 
+total number of odd values. Display these counts in main. (Hint: Pass the addresses of the 
+counters to the function)*/
+
+
+#include<stdio.h>
+
+
+void countEvenOdd(int *a,int n,int *even,int *odd){
+    for(int i=0;i<n;i++){
+        if(*(a+i)%2==0){
+            (*even)++;
+        }else{
+            (*odd)++;
+        }
+    }
+}
+
+int main(){
+    int n,even=0,odd=0;
+
+    printf("Enter number of elements :- ");
+    scanf("%d",&n);
+
+    int arr[10];
+    
+    printf("Enter elements :- ");
+    for(int i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+
+    countEvenOdd(arr,n,&even,&odd);
+
+    printf("Even count = %d\n",even);
+    printf("Odd count = %d\n",odd);
+}
+
+
+
+
+
+
+
+/* Write a function which accepts a number and three flags as parameters. If the number is 
+even, set the first flag to 1. If the number is prime, set the second flag to 1. If the number is 
+divisible by 3 or 7, set the third flag to 1. In main, accept an integer and use this function to 
+check if it is even, prime and divisible by 3 or 7. (Hint : pass the addresses of flags to the 
+function) */
+
+
+#include<stdio.h>
+
+void checkFlags(int n,int *flag1,int *flag2,int *flag3){
+    int isPrime = 1;
+
+    if(n%2==0){
+        *flag1=1;
+    }
+
+    if(n<2){
+        isPrime=0;
+    }else{
+        for(int i=2;i<n;i++){
+            if(n%i==0){
+                isPrime=0;
+                break;
+            }
+        }
+    }
+
+    if(isPrime){
+        *flag2 = 1;
+    }
+
+    if(n%3==0 || n%7==0){
+        *flag3 = 1;
+    }
+}
+
+int main(){
+    int n,f1=0, f2=0,f3=0;
+
+    printf("Enter number :- ");
+    scanf("%d",&n);
+
+    checkFlags(n,&f1,&f2,&f3);
+
+    printf("is number even = %d\n",f1);
+    printf("is number Prime = %d\n",f2);
+    printf("is number divisible by 3 or 7 = %d\n",f3);
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*Accept the number of rows (m) and columns (n) for a matrix and dynamically allocate 
+memory for the matrix. Accept and display the matrix using pointers. Hint: Use an array of 
+pointers.*/
+
+
+#include<stdio.h>
+#include<stdlib.h>
+
+
+int main(){
+
+    int m,n;
+    int **matrix;
+
+    printf("Enter number of rows and columns :- ");
+    scanf("%d%d",&m,&n);
+
+    matrix = (int **)malloc(m* sizeof(int *));
+
+    for(int i=0;i<m;i++){
+        matrix[i] = (int *)malloc(n* sizeof(int));
+    }
+
+    printf("Enter matrix elements :- ");
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            scanf("%d",(*(matrix + i)+j));
+        }
+    }
+
+    printf("Matrix = \n");
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            printf("%d",*(*(matrix + i)+j));
+        }
+        printf("\n");
+    }
+
+    for(int i=0;i<m;i++){
+        free(matrix[i]);
+    }
+
+    free(matrix);
+    return 0;
+
+}
